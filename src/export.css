@@ -1,0 +1,104 @@
+/* ============================================================================
+   export.css — 書き出し進捗オーバーレイ (#export-overlay) と進捗カード。
+   tokens.css の変数/共通部品 (.btn) を使う。トークン以外の色は持ち込まない。
+   ============================================================================ */
+
+#export-overlay {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(8, 10, 14, 0.6);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  z-index: 100;
+}
+#export-overlay[hidden] { display: none; }
+
+.export-card {
+  background: var(--bg-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-pop);
+  padding: 22px;
+  width: 380px;
+  max-width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.export-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.export-title {
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--text-0);
+  letter-spacing: 0.01em;
+}
+
+/* 成功時に出る小さなチェック */
+.export-check {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  flex: 0 0 auto;
+  border-radius: var(--radius-pill);
+  background: rgba(52, 211, 153, 0.16);
+  color: var(--ok);
+}
+
+.export-bar {
+  height: 8px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-sunken);
+  border: 1px solid var(--line-soft);
+  overflow: hidden;
+}
+.export-bar-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: var(--radius-pill);
+  background: var(--accent);
+  box-shadow: var(--inset-hi);
+  transition: width 0.2s var(--ease);
+}
+.export-bar.is-error .export-bar-fill { background: var(--danger); }
+
+.export-status {
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 12px;
+  color: var(--text-1);
+  line-height: 1.5;
+  min-height: 1.5em;
+  word-break: break-word;
+}
+.export-status.is-error { color: #fca5a5; }
+
+/* 保存先パスの表示 (成功時) */
+.export-path {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  color: var(--text-2);
+  background: var(--bg-sunken);
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius-sm);
+  padding: 8px 10px;
+  word-break: break-all;
+  line-height: 1.45;
+}
+
+.export-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}

@@ -1,0 +1,306 @@
+/* ============================================================================
+   styles.css — Kiri 外枠シェルのみ
+   topbar / workspace 3カラム / panel / stage / transport / media-list を担当。
+   timeline・properties・export の CSS は別ファイル(触らない)。
+   変数と共通部品は tokens.css に準拠。
+   ============================================================================ */
+
+/* ===== app grid ========================================================== */
+#app {
+  height: 100vh;
+  display: grid;
+  grid-template-rows: var(--h-topbar) minmax(0, 1fr) 322px;
+  overflow: hidden;
+  background: var(--bg-0);
+}
+
+/* ===== top bar =========================================================== */
+.topbar {
+  height: var(--h-topbar);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 0 14px;
+  background: var(--bg-2);
+  border-bottom: 1px solid var(--line);
+}
+
+.topbar .spacer { flex: 1; }
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.brand-mark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: var(--radius-sm);
+  background: var(--accent);
+  color: #fff;
+  font-weight: 700;
+  font-size: 14px;
+  line-height: 1;
+}
+.brand-name {
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--text-0);
+  letter-spacing: 0.01em;
+}
+
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.topbar-history {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+/* ===== workspace (media | stage | inspector) ============================= */
+.workspace {
+  display: grid;
+  grid-template-columns: var(--w-panel) minmax(0, 1fr) var(--w-panel);
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* ===== side panels ======================================================= */
+.panel {
+  background: var(--bg-1);
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+#media-bin { border-right: 1px solid var(--line); }
+#inspector { border-left: 1px solid var(--line); }
+
+.panel-head {
+  height: 38px;
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  padding: 0 14px;
+  font-weight: 600;
+  font-size: 11.5px;
+  letter-spacing: 0.04em;
+  color: var(--text-1);
+  border-bottom: 1px solid var(--line-soft);
+  text-transform: none;
+}
+
+/* ===== media bin ========================================================= */
+#media-list {
+  flex: 1;
+  overflow: auto;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.media-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px;
+  border-radius: var(--radius);
+  background: var(--bg-2);
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: background var(--t-fast), border-color var(--t-fast);
+}
+.media-item:hover {
+  background: var(--bg-3);
+  border-color: var(--line-strong);
+}
+.media-item.is-selected {
+  border-color: var(--accent-line);
+  background: var(--accent-dim);
+}
+
+.media-thumb {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 30px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-sunken);
+  color: var(--text-2);
+  overflow: hidden;
+}
+.media-thumb svg { display: block; }
+.media-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.media-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1;
+}
+.media-name {
+  font-size: 12px;
+  color: var(--text-0);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.media-dur {
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 11px;
+  color: var(--text-2);
+}
+
+.media-empty-cta {
+  flex: 0 0 auto;
+  display: block;
+  width: auto;
+  margin: 0 10px 12px;
+  padding: 10px;
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--text-1);
+  font: inherit;
+  font-weight: 600;
+  font-size: 12.5px;
+  text-align: center;
+  cursor: pointer;
+  transition: background var(--t-fast), border-color var(--t-fast), color var(--t-fast);
+}
+.media-empty-cta:hover {
+  background: var(--bg-2);
+  border-color: var(--accent-line);
+  color: var(--text-0);
+}
+.media-empty-cta:active { transform: translateY(1px); }
+
+/* ===== stage ============================================================= */
+.stage-wrap {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  background: var(--bg-0);
+}
+
+.stage {
+  flex: 1;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  background: var(--bg-sunken);
+  overflow: hidden;
+  box-shadow: inset 0 0 0 1px var(--line-soft);
+}
+
+#preview-canvas {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-2);
+  background: #000;
+}
+
+.video-pool { display: none; }
+
+.stage-empty {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-2);
+  pointer-events: none;
+}
+.stage-empty[hidden] { display: none; }
+.stage-empty-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  text-align: center;
+}
+.stage-empty-glyph {
+  font-size: 48px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--text-2);
+  opacity: 0.4;
+}
+.stage-empty p {
+  margin: 0;
+  font-size: 13px;
+  color: var(--text-2);
+}
+
+/* ===== transport ========================================================= */
+.transport {
+  height: var(--h-transport);
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  background: var(--bg-2);
+  border-top: 1px solid var(--line);
+}
+
+.play-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-pill);
+  background: var(--bg-3);
+  color: var(--text-0);
+  cursor: pointer;
+  transition: background var(--t-fast), color var(--t-fast), transform var(--t-fast);
+}
+.play-btn:hover {
+  background: var(--accent);
+  color: #fff;
+}
+.play-btn:active { transform: translateY(1px); }
+
+.play-btn .ic-pause { display: none; }
+.play-btn.is-playing .ic-play { display: none; }
+.play-btn.is-playing .ic-pause { display: inline; }
+
+.timecode {
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 13px;
+  color: var(--text-1);
+}
+.timecode #tc-current { color: var(--text-0); }
+.timecode .tc-sep {
+  color: var(--text-2);
+  margin: 0 6px;
+}
+
+/* ===== inspector body ==================================================== */
+#inspector .props {
+  flex: 1;
+  overflow: auto;
+}

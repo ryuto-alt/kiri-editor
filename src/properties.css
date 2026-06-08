@@ -1,0 +1,159 @@
+/* ============================================================================
+   properties.css — 右インスペクタ (#props の中身)。
+   tokens.css の .field / .seg / .switch / input・select・range を活用し、
+   ネストカードを増やさず「余白 + ヘアライン」でセクションを区切る。
+   ============================================================================ */
+
+#props {
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---- セクション: ヘアラインで区切り、内側カードは作らない -------------------- */
+.prop-section {
+  padding: 14px 14px 16px;
+  border-top: 1px solid var(--line-soft);
+}
+.prop-section:first-child {
+  border-top: none;
+}
+
+.prop-h {
+  margin: 0 0 12px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-2);
+}
+
+/* ---- 読み取り専用情報: label … value(mono) ---------------------------------- */
+.prop-info {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px;
+  border-top: 1px solid var(--line-soft);
+}
+.prop-section .prop-info {
+  padding: 0;
+  border-top: none;
+}
+
+.info-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  min-width: 0;
+}
+.info-label {
+  flex: 0 0 auto;
+  font-size: 11.5px;
+  color: var(--text-2);
+}
+.info-val {
+  flex: 1 1 auto;
+  min-width: 0;
+  text-align: right;
+  font-size: 12px;
+  color: var(--text-1);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ---- 2カラムグリッド --------------------------------------------------------- */
+.prop-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px 12px;
+  align-items: end;
+}
+.prop-grid + .prop-grid {
+  margin-top: 12px;
+}
+
+/* textarea (本文) */
+.prop-textarea {
+  min-height: 72px;
+  line-height: 1.5;
+  user-select: text;
+}
+
+/* ---- レンジ行: ラベル | スライダー | 値バッジ ------------------------------- */
+.range-row {
+  display: grid;
+  grid-template-columns: 72px 1fr auto;
+  align-items: center;
+  gap: 10px;
+}
+.range-row + .range-row {
+  margin-top: 11px;
+}
+.prop-section .range-row:first-of-type {
+  margin-top: 0;
+}
+.range-label {
+  font-size: 11.5px;
+  color: var(--text-2);
+  white-space: nowrap;
+}
+.range-val {
+  min-width: 48px;
+  text-align: right;
+  font-size: 11.5px;
+  color: var(--text-1);
+}
+
+/* 縦位置プリセット等、横幅いっぱいのセグメント */
+.seg-wide {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  width: 100%;
+  margin-bottom: 14px;
+}
+.seg-wide > button {
+  min-width: 0;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* switch のオン/オフ文字 */
+.switch {
+  height: 30px;
+}
+
+/* ---- 下部アクション --------------------------------------------------------- */
+.prop-actions {
+  display: flex;
+  gap: 8px;
+  padding: 14px;
+  margin-top: auto;
+  border-top: 1px solid var(--line);
+}
+.prop-actions .btn {
+  flex: 1 1 auto;
+}
+
+/* ---- 空状態 ----------------------------------------------------------------- */
+.prop-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 40px 22px 28px;
+  text-align: center;
+  color: var(--text-2);
+}
+.prop-empty svg {
+  color: var(--text-2);
+  opacity: 0.7;
+}
+.prop-empty p {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--text-1);
+}

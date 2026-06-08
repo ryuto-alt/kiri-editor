@@ -1,0 +1,366 @@
+/* ============================================================================
+   timeline.css — Kiri タイムライン (Filmora風カット編集)
+   shell の #timeline-area の中身。off-black 基調 / アクセントは indigo 1色 /
+   クリップ色は video=青 / text=琥珀 (データ区分)。角丸はスケール固定:
+   コントロール=--radius-sm / クリップ=--radius。装飾的アニメは無し。
+   ============================================================================ */
+
+.tl-root {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  background: var(--bg-1);
+  border-top: 1px solid var(--line);
+  overflow: hidden;
+}
+
+/* ===== toolbar =========================================================== */
+.tl-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  height: 44px;
+  flex: 0 0 auto;
+  padding: 0 12px;
+  background: var(--bg-1);
+  border-bottom: 1px solid var(--line);
+}
+
+.tl-tool-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.tl-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 11px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--bg-3);
+  color: var(--text-1);
+  font: inherit;
+  font-weight: 600;
+  font-size: 12px;
+  line-height: 1;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background var(--t-fast), color var(--t-fast), border-color var(--t-fast), transform var(--t-fast), opacity var(--t-fast);
+}
+.tl-btn svg { display: block; color: currentColor; }
+.tl-btn:hover { background: var(--bg-hover); color: var(--text-0); }
+.tl-btn:active { transform: translateY(1px); }
+.tl-btn:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
+
+/* snap toggle (.switch を tokens から流用) */
+.tl-snap { white-space: nowrap; }
+.tl-snap-text { font-size: 12px; color: var(--text-1); }
+
+/* zoom */
+.tl-zoom {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 4px 0 10px;
+  margin-left: 4px;
+  border-left: 1px solid var(--line);
+}
+.tl-zoom input[type="range"] { width: 116px; }
+
+.tl-btn-mini {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--bg-3);
+  color: var(--text-1);
+  font: inherit;
+  font-size: 15px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background var(--t-fast), color var(--t-fast);
+}
+.tl-btn-mini:hover { background: var(--bg-hover); color: var(--text-0); }
+.tl-btn-mini:active { transform: translateY(1px); }
+
+/* ===== body ============================================================== */
+.tl-body {
+  position: relative;
+  display: flex;
+  flex: 1 1 auto;
+  min-height: 0;
+  background: var(--bg-0);
+}
+
+/* 左固定ガター */
+.tl-gutter {
+  position: sticky;
+  left: 0;
+  z-index: 6;
+  flex: 0 0 48px;
+  width: 48px;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-1);
+  border-right: 1px solid var(--line);
+}
+.tl-gutter-top {
+  flex: 0 0 auto;
+  border-bottom: 1px solid var(--line);
+  background: var(--bg-2);
+}
+.tl-track-head {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 56px;
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--text-2);
+  border-bottom: 1px solid var(--line-soft);
+}
+.tl-gutter .tl-track-head:last-child { border-bottom: none; }
+
+/* スクロール域 */
+.tl-scroll {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  background: var(--bg-0);
+}
+
+.tl-content {
+  position: relative;
+  min-width: 100%;
+}
+
+/* ===== ruler ============================================================= */
+.tl-ruler {
+  position: relative;
+  height: 26px;
+  background: var(--bg-2);
+  border-bottom: 1px solid var(--line);
+  overflow: hidden;
+  cursor: text;
+}
+.tl-tick {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--line-strong);
+}
+.tl-tick-sub {
+  background: var(--line);
+  top: auto;
+  height: 6px;
+  bottom: 0;
+}
+.tl-tick-label {
+  position: absolute;
+  top: 5px;
+  left: 5px;
+  font-size: 10.5px;
+  color: var(--text-2);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+/* ===== tracks ============================================================ */
+.tl-tracks {
+  position: relative;
+}
+.tl-track {
+  border-bottom: 1px solid var(--line-soft);
+}
+.tl-lane {
+  position: relative;
+  height: 56px;
+  background-color: var(--bg-sunken);
+  /* 薄い縦グリッド */
+  background-image: linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: 30px 100%;
+  cursor: default;
+}
+.tl-track[data-track="text"] .tl-lane {
+  background-color: #090a0d;
+}
+
+/* ===== clips ============================================================= */
+.tl-clip {
+  position: absolute;
+  top: 5px;
+  bottom: 5px;
+  border-radius: var(--radius);
+  overflow: hidden;
+  cursor: grab;
+  box-shadow: var(--shadow-1), var(--inset-hi);
+  user-select: none;
+  transition: box-shadow var(--t-fast), filter var(--t-fast);
+}
+.tl-clip:hover { filter: brightness(1.06); }
+.tl-clip.is-dragging { cursor: grabbing; filter: brightness(1.08); }
+
+.tl-clip-video {
+  background: linear-gradient(180deg, var(--clip-video-a), var(--clip-video-b));
+  border: 1px solid var(--clip-video-edge);
+}
+.tl-clip-text {
+  background: linear-gradient(180deg, var(--clip-text-a), var(--clip-text-b));
+  border: 1px solid var(--clip-text-edge);
+}
+
+.tl-clip.is-selected {
+  outline: 2px solid var(--accent);
+  outline-offset: -1px;
+  box-shadow: 0 0 0 1px var(--accent), 0 0 12px var(--accent-glow), var(--inset-hi);
+  z-index: 4;
+}
+
+.tl-clip-inner {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 100%;
+  padding: 0 9px;
+  pointer-events: none;
+}
+.tl-clip-icon {
+  flex: 0 0 auto;
+  color: rgba(255, 255, 255, 0.82);
+  opacity: 0.9;
+}
+.tl-clip-label {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: 12px;
+  font-weight: 600;
+  color: #fff;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.55);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ===== fade triangles ==================================================== */
+.tl-fade {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: rgba(10, 11, 14, 0.55);
+}
+.tl-fade-in {
+  left: 0;
+  clip-path: polygon(0 0, 100% 0, 0 100%);
+}
+.tl-fade-out {
+  right: 0;
+  clip-path: polygon(100% 0, 100% 100%, 0 0);
+}
+
+/* fade drag handles (top corners) */
+.tl-fade-handle {
+  position: absolute;
+  top: -2px;
+  z-index: 5;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(0, 0, 0, 0.35);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+  opacity: 0;
+  cursor: ew-resize;
+  transition: opacity var(--t-fast), background var(--t-fast);
+}
+.tl-fade-handle-in { left: -2px; }
+.tl-fade-handle-out { right: -2px; }
+.tl-clip:hover .tl-fade-handle,
+.tl-clip.is-selected .tl-fade-handle { opacity: 0.9; }
+.tl-fade-handle:hover { background: #fff; }
+
+/* ===== trim handles ====================================================== */
+.tl-trim {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 7px;
+  z-index: 5;
+  cursor: ew-resize;
+  background: transparent;
+  transition: background var(--t-fast);
+}
+.tl-trim-left { left: 0; }
+.tl-trim-right { right: 0; }
+.tl-trim::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 2px;
+  height: 38%;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0);
+  transition: background var(--t-fast), height var(--t-fast);
+}
+.tl-clip:hover .tl-trim::after { background: rgba(255, 255, 255, 0.45); }
+.tl-trim:hover { background: rgba(255, 255, 255, 0.14); }
+.tl-trim:hover::after { background: #fff; height: 46%; }
+.tl-clip.is-trimming { filter: brightness(1.08); }
+.tl-clip.is-fading { filter: brightness(1.08); }
+
+/* ===== playhead ========================================================== */
+.tl-playhead {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  z-index: 8;
+  pointer-events: none;
+  will-change: transform;
+}
+.tl-playhead-line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -1px;
+  width: 2px;
+  background: var(--accent);
+  box-shadow: 0 0 6px var(--accent-glow);
+}
+.tl-playhead-head {
+  position: absolute;
+  top: 0;
+  left: -7px;
+  width: 14px;
+  height: 11px;
+  pointer-events: auto;
+  cursor: ew-resize;
+  background: var(--accent);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.5));
+}
+.tl-playhead-head:hover { background: var(--accent-hi); }
+
+/* スクラブ中はテキスト選択カーソルを抑制 */
+body.tl-scrubbing { cursor: ew-resize; }
+body.tl-scrubbing * { cursor: ew-resize !important; }

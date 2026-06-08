@@ -1,0 +1,300 @@
+/* ============================================================================
+   tokens.css — Kiri のデザインシステム (Filmora風ダーク・プロツール)
+   anti-slop 原則: off-black 基調 / アクセントは indigo 1色 / 角丸スケール統一 /
+   本物のタイポ / AI紫グラデ禁止 / コントラスト遵守。
+   クリップ色 (video=青 / text=琥珀) は "データカテゴリ" 用であり CTA アクセント
+   とは別系統。すべてのモジュールはここで定義した変数と共通部品を使う。
+   ============================================================================ */
+
+:root {
+  /* surfaces — off-black, わずかに寒色 */
+  --bg-0: #0e0f13;
+  --bg-1: #14161c;
+  --bg-2: #1a1d25;
+  --bg-3: #22262f;
+  --bg-hover: #2a2f3a;
+  --bg-sunken: #0a0b0e;
+
+  /* lines */
+  --line: #282d38;
+  --line-soft: #1e222b;
+  --line-strong: #353c4a;
+
+  /* text */
+  --text-0: #eef1f6;
+  --text-1: #a7afbe;
+  --text-2: #6c7484;
+
+  /* accent — indigo (唯一の操作アクセント)
+     白文字を載せる面 (--accent) は WCAG AA 4.5:1 を満たす #6064f0 (4.6:1)。
+     --accent-hi は文字を載せない用途 (range つまみ hover 等) のみ。*/
+  --accent: #6064f0;
+  --accent-hi: #818cf8;
+  --accent-press: #5358d8;
+  --accent-dim: rgba(99, 102, 241, 0.16);
+  --accent-line: rgba(99, 102, 241, 0.55);
+  --accent-glow: rgba(99, 102, 241, 0.40);
+
+  /* clip category colors (データ表現用) */
+  --clip-video-a: #2b6fb8;
+  --clip-video-b: #21568f;
+  --clip-video-edge: #5aa0e8;
+  --clip-text-a: #b1722f;
+  --clip-text-b: #935a24;
+  --clip-text-edge: #e29a52;
+
+  /* status */
+  --danger: #ef4444;
+  --danger-dim: rgba(239, 68, 68, 0.15);
+  --ok: #34d399;
+
+  /* radius scale (lock): sub-control 4 / controls 6 / panels+clips 9 / modal 13 / pill */
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius: 9px;
+  --radius-lg: 13px;
+  --radius-pill: 999px;
+
+  /* shadows — 黒に寒色を僅かに混ぜる */
+  --shadow-1: 0 1px 2px rgba(6, 8, 14, 0.5);
+  --shadow-2: 0 10px 30px rgba(4, 6, 12, 0.5);
+  --shadow-pop: 0 22px 60px rgba(3, 5, 10, 0.62);
+  --inset-hi: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+
+  /* typography */
+  --ui-font: "Inter", -apple-system, "Segoe UI", "Noto Sans", "Noto Sans CJK JP", system-ui, sans-serif;
+  --mono: "JetBrains Mono", "DejaVu Sans Mono", ui-monospace, "SFMono-Regular", monospace;
+
+  /* layout metrics */
+  --h-topbar: 52px;
+  --h-transport: 50px;
+  --w-panel: 264px;
+
+  /* motion */
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --t-fast: 0.12s var(--ease);
+  --t-mid: 0.22s var(--ease);
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg-0);
+  color: var(--text-0);
+  font-family: var(--ui-font);
+  font-size: 13px;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  user-select: none;
+}
+
+::selection { background: var(--accent-dim); }
+
+/* dark scrollbars */
+::-webkit-scrollbar { width: 11px; height: 11px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: #353b47;
+  border: 3px solid transparent;
+  background-clip: content-box;
+  border-radius: var(--radius-pill);
+}
+::-webkit-scrollbar-thumb:hover { background: #454c5b; background-clip: content-box; }
+
+/* ===== shared primitives ================================================= */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  height: 32px;
+  padding: 0 14px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  font: inherit;
+  font-weight: 600;
+  font-size: 12.5px;
+  line-height: 1;
+  color: var(--text-0);
+  background: var(--bg-3);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background var(--t-fast), border-color var(--t-fast), transform var(--t-fast), opacity var(--t-fast);
+}
+.btn:hover { background: var(--bg-hover); }
+.btn:active { transform: translateY(1px); }
+.btn:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
+
+.btn-ghost {
+  background: transparent;
+  border-color: var(--line-strong);
+  color: var(--text-1);
+}
+.btn-ghost:hover { background: var(--bg-3); color: var(--text-0); }
+
+.btn-accent {
+  background: var(--accent);
+  color: #fff;
+  box-shadow: var(--inset-hi);
+}
+.btn-accent:hover { background: var(--accent-press); }       /* 白文字なので hover は暗くして 5.6:1 を確保 */
+.btn-accent:active { background: #474bc4; }
+
+.btn-danger { background: var(--danger-dim); color: #fca5a5; border-color: transparent; }
+.btn-danger:hover { background: rgba(239, 68, 68, 0.24); color: #fecaca; }
+
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-sm);
+  color: var(--text-1);
+  background: transparent;
+  cursor: pointer;
+  transition: background var(--t-fast), color var(--t-fast), transform var(--t-fast);
+}
+.icon-btn:hover { background: var(--bg-3); color: var(--text-0); }
+.icon-btn:active { transform: translateY(1px); }
+.icon-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+
+/* form fields — label は input の上 */
+.field { display: flex; flex-direction: column; gap: 6px; }
+.field > label,
+.field-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--text-2);
+}
+
+input[type="text"],
+textarea,
+select {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--bg-sunken);
+  color: var(--text-0);
+  font: inherit;
+  font-size: 12.5px;
+  outline: none;
+  transition: border-color var(--t-fast), box-shadow var(--t-fast);
+}
+textarea { resize: vertical; min-height: 60px; line-height: 1.5; }
+input[type="text"]:focus,
+textarea:focus,
+select:focus {
+  border-color: var(--accent-line);
+  box-shadow: 0 0 0 3px var(--accent-dim);
+}
+input::placeholder, textarea::placeholder { color: var(--text-2); }
+
+select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%236c7484' stroke-width='2.5' stroke-linecap='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 9px center;
+  padding-right: 28px;
+  cursor: pointer;
+}
+
+/* range slider */
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 4px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-3);
+  cursor: pointer;
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 14px; height: 14px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+  transition: background var(--t-fast);
+}
+input[type="range"]::-webkit-slider-thumb:hover { background: var(--accent-hi); }
+
+/* color input as a swatch */
+input[type="color"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 34px; height: 30px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--bg-sunken);
+  cursor: pointer;
+}
+input[type="color"]::-webkit-color-swatch-wrapper { padding: 3px; }
+input[type="color"]::-webkit-color-swatch { border: none; border-radius: var(--radius-xs); }
+
+/* number stepper input */
+input[type="number"] {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--bg-sunken);
+  color: var(--text-0);
+  font: inherit;
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+  outline: none;
+}
+input[type="number"]:focus { border-color: var(--accent-line); box-shadow: 0 0 0 3px var(--accent-dim); }
+
+/* segmented control (alignment 等) */
+.seg {
+  display: inline-grid;
+  grid-auto-flow: column;
+  gap: 2px;
+  padding: 2px;
+  background: var(--bg-sunken);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+}
+.seg > button {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 32px; height: 26px;
+  border: none; border-radius: var(--radius-xs);
+  background: transparent; color: var(--text-1);
+  cursor: pointer;
+  transition: background var(--t-fast), color var(--t-fast);
+}
+.seg > button:hover { color: var(--text-0); background: var(--bg-3); }
+.seg > button[aria-pressed="true"] { background: var(--accent); color: #fff; }
+
+/* small toggle (checkbox) */
+.switch { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; color: var(--text-1); font-size: 12px; }
+.switch input { position: absolute; opacity: 0; pointer-events: none; }
+.switch .track {
+  width: 32px; height: 18px; border-radius: var(--radius-pill);
+  background: var(--bg-3); position: relative; transition: background var(--t-fast);
+}
+.switch .track::after {
+  content: ""; position: absolute; top: 2px; left: 2px;
+  width: 14px; height: 14px; border-radius: 50%;
+  background: var(--text-2); transition: transform var(--t-fast), background var(--t-fast);
+}
+.switch input:checked + .track { background: var(--accent-dim); }
+.switch input:checked + .track::after { transform: translateX(14px); background: var(--accent); }
+
+.muted { color: var(--text-2); }
+.mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}

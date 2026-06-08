@@ -1,0 +1,15 @@
+{
+  "name": "kiri-editor",
+  "version": "0.1.0",
+  "description": "Kiri — 最小構成のFilmora風 動画エディタ for Linux (Electron + ffmpeg)",
+  "main": "main.js",
+  "author": "Ryuto",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "smoke": "bash scripts/smoke.sh"
+  },
+  "devDependencies": {
+    "electron": "^33.2.0"
+  }
+}
